@@ -1,0 +1,68 @@
+import java.io.*;
+
+// A simple serializable class
+class Student implements Serializable {
+    private static final long serialVersionUID = 1L;
+    int id;
+    String name;
+    Double marks; // Wrapper class
+
+    public Student(int id, String name, Double marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
+
+    public void display() {
+        System.out.println("ID: " + id + ", Name: " + name + ", Marks: " + marks);
+    }
+}
+
+public class Practice_2_2 {
+    public static void main(String[] args) {
+        // *********** AUTOBOXING ***********
+        int num = 50;
+        Integer boxedNum = num; // primitive -> object
+        System.out.println("Autoboxing: int to Integer = " + boxedNum);
+
+        // *********** UNBOXING ***********
+        Integer wrapped = 100;
+        int unboxed = wrapped; // object -> primitive
+        System.out.println("Unboxing: Integer to int = " + unboxed);
+
+        // *********** WRAPPER CLASSES ***********
+        Double d = Double.valueOf(45.67);
+        Boolean b = Boolean.valueOf(true);
+        Character c = Character.valueOf('P');
+        System.out.println("\nWrapper Class Examples:");
+        System.out.println("Double object: " + d);
+        System.out.println("Boolean object: " + b);
+        System.out.println("Character object: " + c);
+
+        // *********** SERIALIZATION ***********
+        Student s1 = new Student(101, "Param Singh", 92.5);
+
+        try {
+            // Serialization
+            FileOutputStream fileOut = new FileOutputStream("student.ser");
+            ObjectOutputStream out = new ObjectOutputStream(fileOut);
+            out.writeObject(s1);
+            out.close();
+            fileOut.close();
+            System.out.println("\nObject has been serialized to student.ser");
+
+            // Deserialization
+            FileInputStream fileIn = new FileInputStream("student.ser");
+            ObjectInputStream in = new ObjectInputStream(fileIn);
+            Student s2 = (Student) in.readObject();
+            in.close();
+            fileIn.close();
+
+            System.out.println("Deserialized Object Data:");
+            s2.display();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
